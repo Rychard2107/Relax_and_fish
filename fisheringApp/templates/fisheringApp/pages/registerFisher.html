@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'fisheringApp/css/style.css' %}">
+    <title>Cadastre-se</title>
+</head>
+<body>
+    <div class="card">
+        <h3>Página de cadastro do pescador</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            <br>
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            <br>
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            <br>
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            <br>
+            <button type="submit">Criar</button>
+        </form>
+    </div>
+</body>
+</html>
