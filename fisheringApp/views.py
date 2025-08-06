@@ -15,7 +15,7 @@ class FisherCreateView(View):
         if form.is_valid():
             form.save()
             return redirect('fisheringApp:beach')
-        return render(request, self.template_name, {'form': form})
+        return render(request, self.template_name, {'form': form, 'errors': form.errors})
 
 class BeachView(View):
     template_name = 'fisheringApp/pages/beach.html'

@@ -26,6 +26,16 @@
             <br>
             <button type="submit">Criar</button>
         </form>
+        {% if errors %}
+            <div class="error">
+                <p>Por favor, corrija os seguintes erros:</p>
+                <ul>
+                    {% for field, error in errors.items %}
+                        <li>{{ field }}: {{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
     </div>
 </body>
 </html>
